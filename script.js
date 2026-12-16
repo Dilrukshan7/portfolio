@@ -261,44 +261,118 @@
     moon.position.set(-11, 5.5, -14);
     scene.add(moon);
 
-    // Procedural Space Station Home (Habitation Ring + Hub + Solar Arrays)
+    // Realistic ISS-Class Orbital Space Station
     var stationGroup = new THREE.Group();
     stationGroup.position.set(-1.5, 0.2, 2.5);
+    stationGroup.rotation.set(0.18, -0.3, 0.08);
     scene.add(stationGroup);
 
-    var stationMetal = new THREE.MeshStandardMaterial({
+    var hullWhiteMat = new THREE.MeshStandardMaterial({
       color: 0xe2e8f0,
-      metalness: 0.8,
-      roughness: 0.25
+      metalness: 0.45,
+      roughness: 0.35
+    });
+    var trussMat = new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      metalness: 0.85,
+      roughness: 0.3
+    });
+    var goldFoilMat = new THREE.MeshStandardMaterial({
+      color: 0xd97706,
+      metalness: 0.9,
+      roughness: 0.22
     });
     var solarMat = new THREE.MeshStandardMaterial({
-      color: 0x0284c7,
-      emissive: 0x0369a1,
-      emissiveIntensity: 0.35,
-      metalness: 0.6,
-      roughness: 0.2
+      color: 0x0c4a6e,
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.25,
+      metalness: 0.75,
+      roughness: 0.18
+    });
+    var radiatorMat = new THREE.MeshStandardMaterial({
+      color: 0xf8fafc,
+      metalness: 0.2,
+      roughness: 0.45
     });
 
-    // Central Docking Hub & Spire
-    var hubCore = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 2.8, 24), stationMetal);
-    stationGroup.add(hubCore);
+    // 1. Main Integrated Truss Structure (Port-to-Starboard Backbone)
+    var mainTruss = new THREE.Mesh(new THREE.BoxGeometry(11.6, 0.28, 0.28), trussMat);
+    stationGroup.add(mainTruss);
 
-    var spire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.22, 2.2, 16), stationMetal);
-    spire.position.y = 2.4;
-    stationGroup.add(spire);
+    // Truss structural ribs
+    for (var t = -5.2; t <= 5.2; t += 1.3) {
+      var rib = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 0.42), goldFoilMat);
+      rib.position.x = t;
+      stationGroup.add(rib);
+    }
 
-    // Rotating Habitation Ring
-    var habRing = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.28, 16, 64), stationMetal);
-    habRing.rotation.x = Math.PI * 0.44;
-    stationGroup.add(habRing);
+    // 2. Pressurized Habitation & Lab Spine (Zvezda -> Unity -> Destiny -> Harmony)
+    var spineGroup = new THREE.Group();
+    stationGroup.add(spineGroup);
 
-    // Solar Array Wings
-    var wingGeo = new THREE.BoxGeometry(5.2, 0.06, 1.1);
-    var wingL = new THREE.Mesh(wingGeo, solarMat);
-    wingL.position.set(-3.4, 0.6, 0);
-    var wingR = wingL.clone();
-    wingR.position.x = 3.4;
-    stationGroup.add(wingL, wingR);
+    var mainModule = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 4.6, 24), hullWhiteMat);
+    mainModule.rotation.x = Math.PI * 0.5;
+    spineGroup.add(mainModule);
+
+    var aftModule = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 1.8, 24), goldFoilMat);
+    aftModule.rotation.x = Math.PI * 0.5;
+    aftModule.position.z = -3.1;
+    spineGroup.add(aftModule);
+
+    var fwdNode = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.1, 24), hullWhiteMat);
+    fwdNode.rotation.x = Math.PI * 0.5;
+    fwdNode.position.z = 2.6;
+    spineGroup.add(fwdNode);
+
+    // Side-docked Research Labs (Columbus & Kibo)
+    var labPort = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.9, 20), hullWhiteMat);
+    labPort.rotation.z = Math.PI * 0.5;
+    labPort.position.set(-1.35, 0, 1.6);
+    spineGroup.add(labPort);
+
+    var labStarboard = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 2.2, 20), hullWhiteMat);
+    labStarboard.rotation.z = Math.PI * 0.5;
+    labStarboard.position.set(1.5, 0, 1.6);
+    spineGroup.add(labStarboard);
+
+    // Cupola Observation Dome
+    var cupola = new THREE.Mesh(
+      new THREE.SphereGeometry(0.28, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.5),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.4, metalness: 0.9, roughness: 0.1 })
+    );
+    cupola.position.set(0, -0.44, 0.6);
+    cupola.rotation.x = Math.PI;
+    spineGroup.add(cupola);
+
+    // 3. 8 Large Double-Sided Solar Array Wings (4 Port, 4 Starboard)
+    var solarPositionsX = [-5.0, -3.7, 3.7, 5.0];
+    solarPositionsX.forEach(function (px) {
+      var mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4.6, 8), trussMat);
+      stationGroup.add(mast);
+      mast.position.x = px;
+
+      var wingTop = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.1, 0.04), solarMat);
+      wingTop.position.set(px, 1.3, 0);
+      var wingBot = wingTop.clone();
+      wingBot.position.y = -1.3;
+      stationGroup.add(wingTop, wingBot);
+    });
+
+    // 4. Thermal Radiator Panels (Perpendicular)
+    [-1.9, 1.9].forEach(function (rx) {
+      var rad = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.04, 2.2), radiatorMat);
+      rad.position.set(rx, 0.55, -0.9);
+      stationGroup.add(rad);
+    });
+
+    // 5. Communications Dish & Antenna
+    var dish = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.18, 16, 1, true), hullWhiteMat);
+    dish.position.set(0, 0.72, -1.2);
+    dish.rotation.x = -0.5;
+    stationGroup.add(dish);
+
+    // Keep habRing reference for subtle station roll
+    var habRing = spineGroup;
 
     // Clickable 3D GitHub Project Pods Orbiting the Space Station
     var PROJECT_PODS = [
