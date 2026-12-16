@@ -2,50 +2,42 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Thank You | Dilrukshan</title>
-    <meta name="robots" content="noindex">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transmission Received | Dilrukshan</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#05070c" />
 
-    <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2305070d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' fill='%234d8dff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='28' font-weight='700' fill='%23f8fafc' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <!-- Reuse the space background -->
-    <canvas id="globe-canvas" class="globe-canvas" aria-hidden="true"></canvas>
-    <div class="grain" aria-hidden="true"></div>
+  <canvas id="space-canvas" class="space-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
 
-    <main class="thank-you-section">
-        <div class="thank-you-card">
-            <div class="success-icon">
-                <i class="ri-check-line"></i>
-            </div>
-            <h1 class="thank-you-title">Message Sent!</h1>
-            <p class="thank-you-msg">Thank you for reaching out. I'll get back to you as soon as possible.</p>
-            <a href="index.html" class="btn btn-primary" data-magnetic>
-                <i class="ri-arrow-left-line"></i> Return to Home
-            </a>
-        </div>
-    </main>
+  <main class="thank-you-wrap">
+    <div class="thank-you-panel">
+      <div class="thank-you-badge">
+        <i class="ph ph-check-circle" aria-hidden="true"></i>
+      </div>
+      <span class="section-kicker">SIGNAL CONFIRMED</span>
+      <h1 class="thank-you-title">Transmission Received</h1>
+      <p class="thank-you-msg">Thank you for reaching out. Your message is in orbit and I'll respond shortly.</p>
+      <a href="index.html" class="btn btn-primary">
+        <i class="ph ph-arrow-left" aria-hidden="true"></i>
+        <span>Return to Mission Control</span>
+      </a>
+    </div>
+  </main>
 
-    <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- GSAP (texture fade-in + magnetic button) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>

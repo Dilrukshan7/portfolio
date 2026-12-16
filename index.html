@@ -6,239 +6,492 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-67QK63BH07"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-3Q6WZYCLXM');
   </script>
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dilrukshan | Creative Technologist</title>
-  <meta name="description" content="Official portfolio of Dilrukshan Gnanasegar  (also known as Dilukshan), founder of Blansyn. A tech enthusiast from Sri Lanka showcasing innovation, coding, and entrepreneurship.">
-  <meta name="keywords" content="Dilrukshan, Gnanasegar Dilrukshan, dilrukshan gnanasegar, Rukshan, Blansyn, Sri Lanka, Sri Lankan tech, tech portfolio, tech entrepreneur, software developer, coding projects,founder blansyn,owner blansyn">
-  <meta name="author" content="Dilrukshan Gnanasegar">
-  <meta name="robots" content="index, follow">
+  <title>Dilrukshan — Creative Technologist &amp; Systems Builder</title>
+  <meta name="description" content="Portfolio of Dilrukshan Gnanasegar, founder of Blansyn. Building AI automations, full-stack web systems, and interactive digital experiences from Sri Lanka." />
+  <meta name="keywords" content="Dilrukshan, Gnanasegar Dilrukshan, Blansyn, Sri Lanka, Full-Stack Developer, AI Automation, Three.js, TypeScript, Python" />
+  <meta name="author" content="Dilrukshan Gnanasegar" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#05070c" />
 
   <!-- Geo targeting -->
   <meta name="geo.region" content="LK" />
   <meta name="geo.placename" content="Sri Lanka" />
   <meta name="language" content="English" />
 
-  <!-- Open Graph (Social media previews) -->
-  <meta property="og:title" content="Dilrukshan Gnanasegar | Founder of Blansyn | Sri Lankan Tech Portfolio" />
-  <meta property="og:description" content="Explore the creative and technical works of Dilrukshan Gnanasegar(Rukshan), founder of Blansyn, from Sri Lanka." />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dilrukshan — Creative Technologist &amp; Founder of Blansyn" />
+  <meta property="og:description" content="Explore AI automations, full-stack web systems, and interactive space &amp; molecular experiments by Dilrukshan." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://dilrukshan.blansyn.online" />
-  <meta property="og:image" content="https://dilrukshan.blansyn.online/preview.png" />
+  <meta property="og:url" content="https://dilrukshan.blansyn.com" />
+  <meta property="og:image" content="https://dilrukshan.blansyn.com/img/1.jpg" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dilrukshan Gnanasegar  | Blansyn | Sri Lanka">
-  <meta name="twitter:description" content="Portfolio of Dilrukshan (also known as Rukshan), founder of Blansyn. See tech projects, coding work, and future vision.">
-  <meta name="twitter:image" content="https://dilrukshan.blansyn.online/preview.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dilrukshan — Creative Technologist | Blansyn" />
+  <meta name="twitter:description" content="Full-stack systems, AI workflows, and interactive web engineering from Sri Lanka." />
+  <meta name="twitter:image" content="https://dilrukshan.blansyn.com/img/1.jpg" />
 
-  <!-- Canonical (Avoid duplicate URLs) -->
-  <link rel="canonical" href="https://dilrukshan.blansyn.online" />
+  <link rel="canonical" href="https://dilrukshan.blansyn.com" />
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2305070d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' fill='%234d8dff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='28' font-weight='700' fill='%23f8fafc' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <!-- Background space scene -->
-  <canvas id="globe-canvas" class="globe-canvas" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <header class="site-header">
+  <!-- 3D Space & Starship Canvas -->
+  <canvas id="space-canvas" class="space-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#" class="logo">Dilrukshan<span class="dot">.</span></a>
-      <button class="mobile-toggle" aria-label="Toggle Navigation" aria-expanded="false">
-        <i class="ri-menu-4-line"></i>
-      </button>
-      <nav class="site-nav">
+      <a href="#top" class="brand" aria-label="Dilrukshan Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">DILRUKSHAN</span>
+        <span class="brand-tag">SYS//07</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#missions" class="nav-link">Missions</a>
+        <a href="#lab" class="nav-link">Reaction Lab</a>
         <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#gallery" class="nav-link">Gallery</a>
-        <a href="#contact" class="nav-link nav-cta">Let's Talk</a>
+        <a href="#archive" class="nav-link">Archive</a>
+        <a href="#contact" class="nav-link nav-cta">Transmit</a>
       </nav>
+
+      <div class="header-controls">
+        <button type="button" id="motion-toggle" class="hud-btn" aria-label="Pause background motion" title="Pause or resume 3D motion">
+          <i class="ph ph-pause" aria-hidden="true"></i>
+          <span class="hud-btn-label">Motion</span>
+        </button>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <i class="ph ph-list" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="top">
+    <!-- HERO -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="hero-eyebrow" data-fade><span class="eyebrow-rule"></span>Hello, I'm</p>
-          <h1 class="hero-title" data-split>Dilrukshan</h1>
-          <p class="hero-subtitle" data-fade>Innovative tech creator blending tradition, vision, and real-world impact.</p>
-          <div class="hero-actions" data-fade>
-            <a href="#contact" class="btn btn-primary" data-magnetic>Let's Talk <i class="ri-arrow-right-line"></i></a>
-            <a href="#gallery" class="btn btn-ghost" data-magnetic>View Work</a>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="telemetry-pill" data-reveal>
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>HATTON, LK · 6.89°N 80.59°E · BLANSYN FOUNDER</span>
           </div>
 
-          <div class="hero-stats" data-fade>
-            <div class="stat-item">
-              <span class="stat-num"><span data-count="3">0</span>+</span>
-              <span class="stat-desc">Years Exp.</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-num"><span data-count="20">0</span>+</span>
-              <span class="stat-desc">Projects</span>
-            </div>
+          <h1 class="hero-title" data-reveal>
+            Engineering <span class="text-accent">orbital-grade</span> software &amp; AI systems.
+          </h1>
+
+          <p class="hero-subtitle" data-reveal>
+            I'm <strong>Dilrukshan</strong> — a creative technologist building intelligent automation pipelines, full-stack web platforms, and interactive digital experiences.
+          </p>
+
+          <div class="hero-actions" data-reveal>
+            <a href="#missions" class="btn btn-primary">
+              <span>Explore Missions</span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <button type="button" id="ignite-btn" class="btn btn-secondary">
+              <i class="ph ph-rocket-launch" aria-hidden="true"></i>
+              <span>Ignite Starship</span>
+            </button>
+            <a href="#lab" class="btn btn-ghost">
+              <i class="ph ph-flask" aria-hidden="true"></i>
+              <span>Reaction Lab</span>
+            </a>
           </div>
         </div>
 
-        <div class="hero-visual" data-fade>
-          <article class="profile-card" data-tilt>
-            <div class="card-glare" aria-hidden="true"></div>
-            <div class="profile-img-ring">
-              <img src="img/1.jpg" alt="Portrait of Dilrukshan" class="profile-img">
+        <!-- Starship Telemetry HUD -->
+        <aside class="telemetry-hud" aria-label="Starship orbital telemetry" data-reveal>
+          <div class="hud-header">
+            <span class="hud-title"><i class="ph ph-planet" aria-hidden="true"></i> STARSHIP TELEMETRY</span>
+            <span class="hud-status" id="hud-flight-phase">ORBITAL CRUISE</span>
+          </div>
+
+          <div class="hud-metrics">
+            <div class="hud-metric">
+              <span class="metric-label">ALTITUDE</span>
+              <span class="metric-value" id="hud-altitude">408.4 km</span>
             </div>
-            <div class="profile-info">
-              <h3>Dilrukshan</h3>
-              <p>Tech Enthusiast</p>
-              <div class="social-links">
-                <a href="https://www.linkedin.com/in/dilrukshan/" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a>
-                <a href="https://github.com/Dilrukshan7" aria-label="GitHub"><i class="ri-github-fill"></i></a>
-                <a href="https://www.instagram.com/__dilrukshan/" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
-              </div>
+            <div class="hud-metric">
+              <span class="metric-label">VELOCITY</span>
+              <span class="metric-value" id="hud-velocity">7.66 km/s</span>
+            </div>
+            <div class="hud-metric">
+              <span class="metric-label">PROJECTS SHIPPED</span>
+              <span class="metric-value">20+ REPOS</span>
+            </div>
+            <div class="hud-metric">
+              <span class="metric-label">PROPELLANT</span>
+              <span class="metric-value">CH₄ / LOX</span>
+            </div>
+          </div>
+
+          <div class="hud-controls">
+            <span class="hud-control-label">CAMERA FOCUS</span>
+            <div class="hud-mode-group" role="group" aria-label="Space scene camera focus">
+              <button type="button" class="mode-btn is-active" data-cam="cruise">Orbit</button>
+              <button type="button" class="mode-btn" data-cam="starship">Starship</button>
+              <button type="button" class="mode-btn" data-cam="planet">Earth</button>
+            </div>
+          </div>
+
+          <p class="hud-hint">
+            <i class="ph ph-cursor-click" aria-hidden="true"></i>
+            Move pointer to steer · Click space or <strong>Ignite Starship</strong> for Raptor burn
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SELECTED MISSIONS (PROJECTS) -->
+    <section id="missions" class="section">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="section-kicker">01 // SELECTED MISSIONS</span>
+          <h2 class="section-title">Systems shipped to production</h2>
+          <p class="section-desc">Real-world automation tools, visual engines, and community platforms built across TypeScript, Python, JavaScript, and Astro.</p>
+        </header>
+
+        <div class="missions-grid">
+          <article class="mission-card mission-featured" data-reveal>
+            <div class="mission-top">
+              <span class="mission-code">MSN-01 · AI AUTOMATION</span>
+              <a href="https://github.com/Dilrukshan7/instagramAutomation" target="_blank" rel="noopener noreferrer" class="mission-link" aria-label="View instagramAutomation on GitHub">
+                <i class="ph ph-github-logo" aria-hidden="true"></i>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3>Instagram Automation Engine</h3>
+            <p>Intelligent comment-to-DM workflow engine powered by LLM APIs. Automates personalized replies, conditional lead-gen triggers, and customer engagement pipelines.</p>
+            <div class="mission-tags">
+              <span>TypeScript</span>
+              <span>LLM APIs</span>
+              <span>Webhooks</span>
+            </div>
+          </article>
+
+          <article class="mission-card" data-reveal>
+            <div class="mission-top">
+              <span class="mission-code">MSN-02 · VISUAL ENGINE</span>
+              <a href="https://github.com/Dilrukshan7/mosaic" target="_blank" rel="noopener noreferrer" class="mission-link" aria-label="View mosaic on GitHub">
+                <i class="ph ph-github-logo" aria-hidden="true"></i>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3>Mosaic &amp; LiveMosaic</h3>
+            <p>High-resolution photo mosaic generator transforming personal photography into customizable tile-based artwork in Python and TypeScript.</p>
+            <div class="mission-tags">
+              <span>Python</span>
+              <span>TypeScript</span>
+              <span>Image Processing</span>
+            </div>
+          </article>
+
+          <article class="mission-card" data-reveal>
+            <div class="mission-top">
+              <span class="mission-code">MSN-03 · BOT INFRA</span>
+              <a href="https://github.com/Dilrukshan7/imagetopdf" target="_blank" rel="noopener noreferrer" class="mission-link" aria-label="View imagetopdf on GitHub">
+                <i class="ph ph-github-logo" aria-hidden="true"></i>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3>Image-to-PDF WhatsApp Bot</h3>
+            <p>Self-hosted privacy-first WhatsApp bot converting multi-image batches into clean multi-page PDFs on the fly without permanent storage.</p>
+            <div class="mission-tags">
+              <span>JavaScript</span>
+              <span>Node.js</span>
+              <span>PDF Gen</span>
+            </div>
+          </article>
+
+          <article class="mission-card" data-reveal>
+            <div class="mission-top">
+              <span class="mission-code">MSN-04 · ANALYTICS</span>
+              <a href="https://github.com/Dilrukshan7/instagramAnalysis" target="_blank" rel="noopener noreferrer" class="mission-link" aria-label="View instagramAnalysis on GitHub">
+                <i class="ph ph-github-logo" aria-hidden="true"></i>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3>Blansyn Instagram Analytics</h3>
+            <p>Creator and brand analytics tool built under Blansyn to surface engagement patterns, audience insights, and content performance.</p>
+            <div class="mission-tags">
+              <span>JavaScript</span>
+              <span>Analytics</span>
+            </div>
+          </article>
+
+          <article class="mission-card" data-reveal>
+            <div class="mission-top">
+              <span class="mission-code">MSN-05 · COMMUNITY</span>
+              <a href="https://github.com/Dilrukshan7/book" target="_blank" rel="noopener noreferrer" class="mission-link" aria-label="View book on GitHub">
+                <i class="ph ph-github-logo" aria-hidden="true"></i>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3>Open Book &amp; Resource Hub</h3>
+            <p>Fast, static-first community library built with Astro for sharing and discovering free books and developer learning resources.</p>
+            <div class="mission-tags">
+              <span>Astro</span>
+              <span>Static Web</span>
+            </div>
+          </article>
+
+          <article class="mission-card" data-reveal>
+            <div class="mission-top">
+              <span class="mission-code">MSN-06 · LANGUAGE &amp; AI</span>
+              <a href="https://github.com/Dilrukshan7/LearnShinhala" target="_blank" rel="noopener noreferrer" class="mission-link" aria-label="View LearnShinhala on GitHub">
+                <i class="ph ph-github-logo" aria-hidden="true"></i>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3>LearnShinhala &amp; Humanizer</h3>
+            <p>Structured Sinhala vocabulary learning app in TypeScript alongside a Python text-refinement utility for natural-sounding writing.</p>
+            <div class="mission-tags">
+              <span>TypeScript</span>
+              <span>Python</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section about">
+    <!-- INTERACTIVE CHEMICAL REACTION LAB -->
+    <section id="lab" class="section">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <h2 class="section-title">About Me</h2>
-          <p class="section-desc">Driven by curiosity, rooted in discipline.</p>
-        </div>
+        <header class="section-head" data-reveal>
+          <span class="section-kicker">02 // PROPULSION &amp; MOLECULAR LAB</span>
+          <h2 class="section-title">Interactive Chemical Reaction Chamber</h2>
+          <p class="section-desc">Experiment with real-time molecular collisions, activation energy, and Starship's Methalox propulsion chemistry. Click inside the chamber to inject energy.</p>
+        </header>
 
-        <div class="about-grid">
-          <figure class="about-cell cell-photo" data-reveal>
-            <img src="img/1.jpg" alt="Dilrukshan at work" loading="lazy">
-          </figure>
-          <div class="about-cell cell-feature" data-reveal>
-            <div class="icon-box"><i class="ri-lightbulb-flash-line"></i></div>
-            <h3>Innovative</h3>
-            <p>Blending creative vision with technical expertise to build unique digital solutions.</p>
-          </div>
-          <div class="about-cell" data-reveal>
-            <div class="icon-box"><i class="ri-tools-line"></i></div>
-            <h3>Practical</h3>
-            <p>Crafting meaningful tools that solve real problems and uplift user experiences.</p>
-          </div>
-          <div class="about-cell" data-reveal>
-            <div class="icon-box"><i class="ri-database-2-line"></i></div>
-            <h3>Disciplined</h3>
-            <p>Building with a focus on legacy, maintainability, and robust architecture.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section skills">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <h2 class="section-title">My Skills</h2>
-          <p class="section-desc">Technologies I work with.</p>
-        </div>
-      </div>
-
-      <div class="marquee" data-reveal>
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <div class="skill-tag"><i class="ri-html5-fill"></i> HTML5</div>
-            <div class="skill-tag"><i class="ri-css3-fill"></i> CSS3</div>
-            <div class="skill-tag"><i class="ri-javascript-fill"></i> JavaScript</div>
-            <div class="skill-tag"><i class="ri-reactjs-fill"></i> React</div>
-            <div class="skill-tag"><i class="ri-nodejs-fill"></i> Node.js</div>
-            <div class="skill-tag"><i class="ri-database-2-fill"></i> SQL</div>
-            <div class="skill-tag"><i class="ri-git-merge-fill"></i> Git</div>
-            <div class="skill-tag"><i class="ri-code-s-slash-line"></i> Three.js</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="gallery" class="section gallery">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <h2 class="section-title">Gallery</h2>
-          <p class="section-desc">A glimpse into my world.</p>
-        </div>
-
-        <div class="gallery-grid">
-          <figure class="gallery-item item-1" data-reveal data-speed="0.9">
-            <img src="img/1.jpg" alt="Gallery Image 1" loading="lazy">
-            <div class="overlay"><i class="ri-zoom-in-line"></i></div>
-          </figure>
-          <figure class="gallery-item item-2" data-reveal data-speed="1.15">
-            <img src="img/2.jpg" alt="Gallery Image 2" loading="lazy">
-            <div class="overlay"><i class="ri-zoom-in-line"></i></div>
-          </figure>
-          <figure class="gallery-item item-3" data-reveal data-speed="1.05">
-            <img src="img/3.jpg" alt="Gallery Image 3" loading="lazy">
-            <div class="overlay"><i class="ri-zoom-in-line"></i></div>
-          </figure>
-          <figure class="gallery-item item-4" data-reveal data-speed="0.95">
-            <img src="img/4.jpg" alt="Gallery Image 4" loading="lazy">
-            <div class="overlay"><i class="ri-zoom-in-line"></i></div>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section contact">
-      <div class="container">
-        <div class="contact-wrapper" data-reveal>
-          <div class="contact-info">
-            <h3>Get in Touch</h3>
-            <p>Have a project in mind or just want to say hi? I'd love to hear from you.</p>
-
-            <div class="contact-details">
-              <div class="c-item">
-                <i class="ri-mail-send-line"></i>
-                <span>Dilrukshanofficial@gmail.com</span>
+        <div class="lab-shell" data-reveal>
+          <div class="lab-sidebar">
+            <div class="lab-block">
+              <span class="lab-label">REACTION PRESET</span>
+              <div class="reaction-tabs" role="tablist" aria-label="Chemical reaction presets">
+                <button type="button" class="reaction-tab is-active" role="tab" aria-selected="true" data-reaction="methalox">
+                  <strong>Methalox Burn</strong>
+                  <span>CH₄ + 2O₂ → CO₂ + 2H₂O</span>
+                </button>
+                <button type="button" class="reaction-tab" role="tab" aria-selected="false" data-reaction="hydrolox">
+                  <strong>Hydrolox Ignition</strong>
+                  <span>2H₂ + O₂ → 2H₂O</span>
+                </button>
+                <button type="button" class="reaction-tab" role="tab" aria-selected="false" data-reaction="nacl">
+                  <strong>Ionic Synthesis</strong>
+                  <span>2Na + Cl₂ → 2NaCl</span>
+                </button>
               </div>
-              <div class="c-item">
-                <i class="ri-map-pin-line"></i>
+            </div>
+
+            <div class="lab-block">
+              <label for="temp-slider" class="lab-label">
+                <span>CHAMBER TEMPERATURE</span>
+                <span id="temp-readout" class="lab-mono">650 K</span>
+              </label>
+              <input type="range" id="temp-slider" class="lab-slider" min="300" max="3200" step="50" value="650" />
+            </div>
+
+            <div class="lab-actions">
+              <button type="button" id="spark-btn" class="btn btn-primary btn-sm">
+                <i class="ph ph-lightning" aria-hidden="true"></i>
+                <span>Trigger Spark</span>
+              </button>
+              <button type="button" id="reset-lab-btn" class="btn btn-ghost btn-sm">
+                <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
+                <span>Reset Vessel</span>
+              </button>
+            </div>
+
+            <div class="lab-telemetry" aria-live="polite">
+              <div class="lab-stat">
+                <span>REACTANTS</span>
+                <strong id="stat-reactants">0</strong>
+              </div>
+              <div class="lab-stat">
+                <span>PRODUCTS</span>
+                <strong id="stat-products">0</strong>
+              </div>
+              <div class="lab-stat">
+                <span>ENERGY RELEASED</span>
+                <strong id="stat-energy">0 kJ</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-viewport">
+            <canvas id="reaction-canvas" aria-label="Interactive molecular chemical reaction simulation"></canvas>
+            <div class="lab-overlay-badge">
+              <span id="reaction-equation">CH₄ + 2O₂ → CO₂ + 2H₂O + 890 kJ/mol</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & STACK -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-split">
+          <div class="about-portrait" data-reveal>
+            <div class="portrait-frame">
+              <img src="img/1.jpg" alt="Portrait of Dilrukshan" loading="lazy" />
+              <div class="portrait-caption">
+                <span>DILRUKSHAN GNANASEGAR</span>
+                <span>FOUNDER @ BLANSYN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-body" data-reveal>
+            <span class="section-kicker">03 // ABOUT &amp; CAPABILITIES</span>
+            <h2 class="section-title">Curiosity, discipline, and real-world impact.</h2>
+            <p class="about-lead">
+              Based in Hatton, Sri Lanka, I build software that bridges automation, clean web architecture, and expressive interactive graphics. Through <strong>Blansyn</strong> and open-source experiments, I focus on tools that solve practical problems with zero fluff.
+            </p>
+
+            <div class="pillars-grid">
+              <div class="pillar">
+                <i class="ph ph-cpu" aria-hidden="true"></i>
+                <h3>AI &amp; Automation</h3>
+                <p>LLM-driven workflows, n8n pipelines, and self-hosted bots that eliminate repetitive work.</p>
+              </div>
+              <div class="pillar">
+                <i class="ph ph-code" aria-hidden="true"></i>
+                <h3>Full-Stack Systems</h3>
+                <p>TypeScript, Python, Node.js, and Astro applications engineered for speed and clarity.</p>
+              </div>
+              <div class="pillar">
+                <i class="ph ph-orbit" aria-hidden="true"></i>
+                <h3>Interactive 3D</h3>
+                <p>WebGL, Three.js, and Canvas simulations that turn static pages into living instruments.</p>
+              </div>
+            </div>
+
+            <div class="stack-row" aria-label="Core technologies">
+              <span>TypeScript</span>
+              <span>Python</span>
+              <span>JavaScript</span>
+              <span>Astro</span>
+              <span>React</span>
+              <span>Node.js</span>
+              <span>Three.js</span>
+              <span>GSAP</span>
+              <span>n8n</span>
+              <span>Git</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL ARCHIVE -->
+    <section id="archive" class="section">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="section-kicker">04 // VISUAL ARCHIVE</span>
+          <h2 class="section-title">Frames from the journey</h2>
+          <p class="section-desc">Click any frame to inspect in high resolution.</p>
+        </header>
+
+        <div class="archive-grid">
+          <button type="button" class="archive-card archive-tall" data-reveal data-lightbox-src="img/1.jpg" data-lightbox-alt="Dilrukshan portrait frame 1">
+            <img src="img/1.jpg" alt="Dilrukshan portrait frame 1" loading="lazy" />
+            <span class="archive-zoom"><i class="ph ph-arrows-out-simple" aria-hidden="true"></i></span>
+          </button>
+          <button type="button" class="archive-card" data-reveal data-lightbox-src="img/2.jpg" data-lightbox-alt="Dilrukshan visual frame 2">
+            <img src="img/2.jpg" alt="Dilrukshan visual frame 2" loading="lazy" />
+            <span class="archive-zoom"><i class="ph ph-arrows-out-simple" aria-hidden="true"></i></span>
+          </button>
+          <button type="button" class="archive-card" data-reveal data-lightbox-src="img/3.jpg" data-lightbox-alt="Dilrukshan visual frame 3">
+            <img src="img/3.jpg" alt="Dilrukshan visual frame 3" loading="lazy" />
+            <span class="archive-zoom"><i class="ph ph-arrows-out-simple" aria-hidden="true"></i></span>
+          </button>
+          <button type="button" class="archive-card archive-wide" data-reveal data-lightbox-src="img/4.jpg" data-lightbox-alt="Dilrukshan visual frame 4">
+            <img src="img/4.jpg" alt="Dilrukshan visual frame 4" loading="lazy" />
+            <span class="archive-zoom"><i class="ph ph-arrows-out-simple" aria-hidden="true"></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-panel" data-reveal>
+          <div class="contact-copy">
+            <span class="section-kicker">05 // OPEN TRANSMISSION</span>
+            <h2 class="section-title">Let's build something ambitious.</h2>
+            <p>Have a product idea, automation challenge, or collaboration in mind? Send a transmission directly.</p>
+
+            <div class="contact-links">
+              <a href="mailto:Dilrukshanofficial@gmail.com" class="contact-link">
+                <i class="ph ph-envelope-simple" aria-hidden="true"></i>
+                <span>Dilrukshanofficial@gmail.com</span>
+              </a>
+              <div class="contact-link">
+                <i class="ph ph-map-pin" aria-hidden="true"></i>
                 <span>Hatton, Sri Lanka</span>
               </div>
+            </div>
+
+            <div class="social-row">
+              <a href="https://github.com/Dilrukshan7" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="ph ph-github-logo" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/dilrukshan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="ph ph-linkedin-logo" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.instagram.com/__dilrukshan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="ph ph-instagram-logo" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
 
           <form id="contact-form" class="contact-form" action="https://formsubmit.co/dilrukshanofficial@gmail.com" method="POST">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name" required>
+            <div class="field">
+              <label for="name">NAME</label>
+              <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required />
             </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="Your Email" autocomplete="email" required>
+            <div class="field">
+              <label for="email">EMAIL</label>
+              <input type="email" id="email" name="email" placeholder="you@domain.com" autocomplete="email" required />
             </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="How can I help you?" required></textarea>
+            <div class="field">
+              <label for="message">MESSAGE</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your mission..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-block" data-magnetic>Send Message <i
-                class="ri-send-plane-fill"></i></button>
-            <input type="hidden" name="_next" value="https://dilrukshan.blansyn.online/thankyou.html">
-            <input type="hidden" name="_redirect" value="https://dilrukshan.blansyn.online/thankyou.html">
+            <button type="submit" class="btn btn-primary btn-block">
+              <span>Send Transmission</span>
+              <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>
+            </button>
+            <input type="hidden" name="_next" value="https://dilrukshan.blansyn.com/thankyou.html" />
+            <input type="hidden" name="_redirect" value="https://dilrukshan.blansyn.com/thankyou.html" />
           </form>
         </div>
       </div>
@@ -247,23 +500,23 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2025 Dilrukshan. All rights reserved.</p>
-      <p class="credit">Developed by <a href="https://www.blansyn.com/">Blansyn</a></p>
+      <p>&copy; 2026 Dilrukshan Gnanasegar. All rights reserved.</p>
+      <p class="footer-credit">Engineered with <a href="https://www.blansyn.com/" target="_blank" rel="noopener noreferrer">Blansyn</a></p>
     </div>
   </footer>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
-    <button class="lightbox-close" aria-label="Close image viewer"><i class="ri-close-line"></i></button>
-    <img src="" alt="" class="lightbox-img">
-  </div>
+  <!-- Native Accessible Lightbox Dialog -->
+  <dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">
+      <i class="ph ph-x" aria-hidden="true"></i>
+    </button>
+    <img src="" alt="" id="lightbox-img" class="lightbox-img" />
+  </dialog>
 
-  <!-- Three.js -->
+  <!-- Three.js & GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
 </body>
 
