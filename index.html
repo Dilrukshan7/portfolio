@@ -18,7 +18,7 @@
   <meta name="keywords" content="Dilrukshan, Gnanasegar Dilrukshan, Blansyn, Sri Lanka, Full-Stack Developer, AI Automation, Three.js, TypeScript, Python" />
   <meta name="author" content="Dilrukshan Gnanasegar" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#05070c" />
+  <meta name="theme-color" content="#0a0b0e" />
 
   <!-- Geo targeting -->
   <meta name="geo.region" content="LK" />
@@ -60,6 +60,7 @@
 
   <!-- 3D Space & Starship Canvas -->
   <canvas id="space-canvas" class="space-canvas" aria-hidden="true"></canvas>
+  <div id="pod-tooltip" class="pod-tooltip" hidden></div>
   <div class="vignette" aria-hidden="true"></div>
 
   <!-- Navigation -->
@@ -154,7 +155,7 @@
           <div class="hud-controls">
             <span class="hud-control-label">CAMERA FOCUS</span>
             <div class="hud-mode-group" role="group" aria-label="Space scene camera focus">
-              <button type="button" class="mode-btn is-active" data-cam="cruise">Orbit</button>
+              <button type="button" class="mode-btn is-active" data-cam="station">Station</button>
               <button type="button" class="mode-btn" data-cam="starship">Starship</button>
               <button type="button" class="mode-btn" data-cam="planet">Earth</button>
             </div>
@@ -162,7 +163,7 @@
 
           <p class="hud-hint">
             <i class="ph ph-cursor-click" aria-hidden="true"></i>
-            Move pointer to steer · Click space or <strong>Ignite Starship</strong> for Raptor burn
+            Drag to explore station · Click any glowing 3D project pod to open its GitHub repo
           </p>
         </aside>
       </div>

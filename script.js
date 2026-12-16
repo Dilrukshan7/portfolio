@@ -261,9 +261,97 @@
     moon.position.set(-11, 5.5, -14);
     scene.add(moon);
 
+    // Procedural Space Station Home (Habitation Ring + Hub + Solar Arrays)
+    var stationGroup = new THREE.Group();
+    stationGroup.position.set(-1.5, 0.2, 2.5);
+    scene.add(stationGroup);
+
+    var stationMetal = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0,
+      metalness: 0.8,
+      roughness: 0.25
+    });
+    var solarMat = new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      emissive: 0x0369a1,
+      emissiveIntensity: 0.35,
+      metalness: 0.6,
+      roughness: 0.2
+    });
+
+    // Central Docking Hub & Spire
+    var hubCore = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 2.8, 24), stationMetal);
+    stationGroup.add(hubCore);
+
+    var spire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.22, 2.2, 16), stationMetal);
+    spire.position.y = 2.4;
+    stationGroup.add(spire);
+
+    // Rotating Habitation Ring
+    var habRing = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.28, 16, 64), stationMetal);
+    habRing.rotation.x = Math.PI * 0.44;
+    stationGroup.add(habRing);
+
+    // Solar Array Wings
+    var wingGeo = new THREE.BoxGeometry(5.2, 0.06, 1.1);
+    var wingL = new THREE.Mesh(wingGeo, solarMat);
+    wingL.position.set(-3.4, 0.6, 0);
+    var wingR = wingL.clone();
+    wingR.position.x = 3.4;
+    stationGroup.add(wingL, wingR);
+
+    // Clickable 3D GitHub Project Pods Orbiting the Space Station
+    var PROJECT_PODS = [
+      { name: 'instagramAutomation', stack: 'TypeScript · AI', color: 0x38bdf8 },
+      { name: 'mosaic', stack: 'Python · Visuals', color: 0xff6347 },
+      { name: 'livemosaic', stack: 'TypeScript · Web', color: 0x22c55e },
+      { name: 'imagetopdf', stack: 'JavaScript · Bot', color: 0x38bdf8 },
+      { name: 'instagramAnalysis', stack: 'JavaScript · Analytics', color: 0xff6347 },
+      { name: 'book', stack: 'Astro · Library', color: 0x22c55e },
+      { name: 'LearnShinhala', stack: 'TypeScript · EdTech', color: 0x38bdf8 },
+      { name: 'Humanizer', stack: 'Python · NLP', color: 0xff6347 },
+      { name: 'classautomate', stack: 'TypeScript · Tools', color: 0x22c55e },
+      { name: 'portfolio', stack: 'Web · 3D Space', color: 0x38bdf8 },
+      { name: 'qaPassyn', stack: 'HTML · QA', color: 0xff6347 },
+      { name: 'paueandtalk', stack: 'HTML · Web', color: 0x22c55e },
+      { name: 'Inslpassyn', stack: 'HTML · Web', color: 0x38bdf8 },
+      { name: 'n8n', stack: 'Automation · Workflows', color: 0xff6347 },
+      { name: 'learnpython', stack: 'Python · Practice', color: 0x22c55e },
+      { name: 'learnjavascript', stack: 'JavaScript · Practice', color: 0x38bdf8 }
+    ];
+
+    var podMeshes = [];
+    var podGroup = new THREE.Group();
+    stationGroup.add(podGroup);
+
+    PROJECT_PODS.forEach(function (proj, idx) {
+      var angle = (idx / PROJECT_PODS.length) * Math.PI * 2;
+      var radius = 4.6 + (idx % 3) * 0.85;
+      var yOffset = ((idx % 4) - 1.5) * 0.75;
+
+      var podMat = new THREE.MeshStandardMaterial({
+        color: proj.color,
+        emissive: proj.color,
+        emissiveIntensity: 0.55,
+        metalness: 0.4,
+        roughness: 0.25
+      });
+
+      var pod = new THREE.Mesh(new THREE.OctahedronGeometry(0.26, 1), podMat);
+      pod.position.set(Math.cos(angle) * radius, yOffset, Math.sin(angle) * radius);
+      pod.userData = {
+        name: proj.name,
+        stack: proj.stack,
+        url: 'https://github.com/Dilrukshan7/' + proj.name,
+        baseEmissive: 0.55
+      };
+      podGroup.add(pod);
+      podMeshes.push(pod);
+    });
+
     // Procedural Starship Spacecraft
     var starship = new THREE.Group();
-    starship.position.set(2.8, 0.4, 5.5);
+    starship.position.set(3.4, 0.4, 5.5);
     starship.rotation.set(0.18, -0.55, -0.35);
     scene.add(starship);
 
@@ -347,20 +435,94 @@
 
     plumeGroup.add(outerPlume, innerPlume);
 
-    // Interactive State
+    // Interactive State & Raycasting
     var pointerX = 0;
     var pointerY = 0;
     var burnEnergy = 0;
-    var camMode = 'cruise';
+    var camMode = 'station';
+    var orbitYaw = 0;
+    var orbitPitch = 0;
+    var isDragging = false;
+    var dragStartX = 0;
+    var dragStartY = 0;
+    var hoveredPod = null;
+
+    var raycaster = new THREE.Raycaster();
+    var pointerNDC = new THREE.Vector2();
+    var tooltip = document.getElementById('pod-tooltip');
 
     var hudAlt = document.getElementById('hud-altitude');
     var hudVel = document.getElementById('hud-velocity');
     var hudPhase = document.getElementById('hud-flight-phase');
 
+    function isInteractiveUI(target) {
+      return Boolean(target && target.closest && target.closest('a, button, input, textarea, select, .lab-shell, .contact-panel, .telemetry-hud, .mission-card, .site-header, dialog'));
+    }
+
+    window.addEventListener('pointerdown', function (e) {
+      if (isInteractiveUI(e.target)) return;
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', function () {
+      isDragging = false;
+    });
+
     window.addEventListener('pointermove', function (e) {
       pointerX = (e.clientX / window.innerWidth) * 2 - 1;
       pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+
+      if (isDragging) {
+        orbitYaw += (e.clientX - dragStartX) * 0.005;
+        orbitPitch = Math.max(-0.6, Math.min(0.6, orbitPitch + (e.clientY - dragStartY) * 0.004));
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+      }
+
+      if (isInteractiveUI(e.target)) {
+        if (tooltip) tooltip.hidden = true;
+        document.body.style.cursor = '';
+        hoveredPod = null;
+        return;
+      }
+
+      pointerNDC.x = pointerX;
+      pointerNDC.y = -pointerY;
+      raycaster.setFromCamera(pointerNDC, camera);
+      var hits = raycaster.intersectObjects(podMeshes, false);
+
+      if (hits.length > 0) {
+        var hit = hits[0].object;
+        if (hoveredPod && hoveredPod !== hit) {
+          hoveredPod.scale.setScalar(1);
+        }
+        hoveredPod = hit;
+        hoveredPod.scale.setScalar(1.45);
+        document.body.style.cursor = 'pointer';
+        if (tooltip) {
+          tooltip.hidden = false;
+          tooltip.style.left = e.clientX + 'px';
+          tooltip.style.top = e.clientY + 'px';
+          tooltip.innerHTML = '<strong>' + hit.userData.name + '</strong><span>' + hit.userData.stack + ' · Click to open GitHub</span>';
+        }
+      } else {
+        if (hoveredPod) {
+          hoveredPod.scale.setScalar(1);
+          hoveredPod = null;
+        }
+        document.body.style.cursor = '';
+        if (tooltip) tooltip.hidden = true;
+      }
     }, { passive: true });
+
+    window.addEventListener('click', function (e) {
+      if (isInteractiveUI(e.target)) return;
+      if (hoveredPod && hoveredPod.userData && hoveredPod.userData.url) {
+        window.open(hoveredPod.userData.url, '_blank', 'noopener,noreferrer');
+      }
+    });
 
     function triggerBurn() {
       burnEnergy = 1.0;
@@ -402,6 +564,8 @@
         earth.rotation.y += dt * 0.06;
         stars.rotation.y += dt * (0.012 + burnEnergy * 0.14);
         moon.position.x = -11 + Math.sin(elapsed * 0.08) * 1.4;
+        habRing.rotation.z += dt * 0.25;
+        podGroup.rotation.y += dt * 0.14;
       }
 
       // Decay burn
@@ -435,8 +599,13 @@
         targetCamPos.set(4.5, 0.2, 13.5);
         targetLook.copy(planetGroup.position);
       } else {
-        targetCamPos.set(pointerX * 0.9, 1.2 - pointerY * 0.5, 22);
-        targetLook.set(0, 0, 0);
+        var camDist = 20;
+        targetCamPos.set(
+          Math.sin(orbitYaw + pointerX * 0.12) * camDist,
+          1.4 + orbitPitch * 8 - pointerY * 0.5,
+          Math.cos(orbitYaw + pointerX * 0.12) * camDist
+        );
+        targetLook.copy(stationGroup.position);
       }
 
       camera.position.lerp(targetCamPos, 0.06);

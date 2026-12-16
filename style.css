@@ -3,18 +3,22 @@
    ============================================================ */
 
 :root {
-  --bg: #05070c;
-  --surface: rgba(11, 16, 27, 0.78);
-  --surface-solid: #0b101b;
-  --surface-elevated: rgba(17, 25, 42, 0.88);
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(56, 189, 248, 0.35);
+  --bg: #0a0b0e;
+  --surface: rgba(18, 20, 26, 0.8);
+  --surface-solid: #12141a;
+  --surface-elevated: rgba(26, 29, 38, 0.9);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(56, 189, 248, 0.45);
   --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-muted: #a1a1aa;
+  --text-dim: #71717a;
   --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --amber: #f59e0b;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --tomato: #ff6347;
+  --tomato-soft: rgba(255, 99, 71, 0.16);
+  --green: #22c55e;
+  --green-soft: rgba(34, 197, 94, 0.16);
+  --amber: #ff6347;
   --radius: 16px;
   --radius-sm: 10px;
   --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -74,7 +78,7 @@ button {
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent), #818cf8);
+  background: linear-gradient(90deg, var(--accent), var(--tomato), var(--green));
   transform-origin: 0 50%;
   transform: scaleX(0);
   z-index: 100;
@@ -278,13 +282,14 @@ main,
 }
 
 .btn-secondary {
-  background: var(--surface-elevated);
-  border-color: var(--border-strong);
+  background: var(--tomato-soft);
+  border-color: rgba(255, 99, 71, 0.45);
   color: var(--text);
 }
 
 .btn-secondary:hover {
-  background: rgba(56, 189, 248, 0.16);
+  background: rgba(255, 99, 71, 0.28);
+  box-shadow: 0 0 22px rgba(255, 99, 71, 0.3);
 }
 
 .btn-ghost {
@@ -499,7 +504,7 @@ main,
   font-family: var(--font-mono);
   font-size: 0.76rem;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--tomato);
   margin-bottom: 0.65rem;
 }
 
@@ -557,7 +562,7 @@ main,
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--green);
 }
 
 .mission-link {
@@ -1011,6 +1016,34 @@ main,
 
 .footer-credit a {
   color: var(--accent);
+}
+
+/* 3D Project Pod Tooltip */
+.pod-tooltip {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(18, 20, 26, 0.94);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text);
+  transform: translate(14px, 14px);
+  white-space: nowrap;
+}
+
+.pod-tooltip strong {
+  display: block;
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.pod-tooltip span {
+  color: var(--text-muted);
+  font-size: 0.7rem;
 }
 
 /* Native Dialog Lightbox */
